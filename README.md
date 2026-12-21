@@ -8,6 +8,14 @@ Built with production rigor: quality gates, freshness checks, and observability.
 > ingest → validate → embed → serve → monitor, with a freshness SLA and a
 > queryable run-health history.
 
+## At a glance
+
+- **Problem:** RAG answers are only as good as the data under them. Bad or stale data silently ruins retrieval.
+- **What I built:** an Airflow pipeline that ingests arXiv papers, blocks bad data with quality gates, embeds into pgvector, and enforces a freshness SLA.
+- **Why it matters:** it treats AI infrastructure like production software, with retries, idempotent loads, run-health history, and failed runs on stale or invalid data.
+- **Stack:** Airflow, Postgres + pgvector, MinIO, pandera, sentence-transformers, Docker Compose, GitHub Actions
+- **Try it:** [live demo](https://varun1619.github.io/Vector-Forge/) (runs fully in your browser)
+
 ## Live demo
 
 **[varun1619.github.io/Vector-Forge](https://varun1619.github.io/Vector-Forge/)**
